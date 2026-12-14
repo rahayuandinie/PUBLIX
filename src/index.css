@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  --publix-pink: #F2B8C6;
+  --publix-fawn: #CFAE8D;
+  --publix-maize: #F5D76E;
+  --publix-sky: #9BCBF0;
+  --publix-olivine: #A7B77B;
+  --publix-bg: #FAF9F7;
+  --publix-surface: #FFFFFF;
+  --publix-ink: #18181B;
+  --publix-muted: #52525B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--publix-ink);
+    background-color: var(--publix-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.publix-shadow {
+  box-shadow:
+    0 1px 2px rgba(24, 24, 27, 0.04),
+    0 8px 24px -4px rgba(24, 24, 27, 0.06);
+}
+
+.publix-shadow-elevated {
+  box-shadow:
+    0 4px 10px -2px rgba(24, 24, 27, 0.05),
+    0 20px 44px -12px rgba(24, 24, 27, 0.11);
+}
+
+.publix-hero-gradient {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(242, 184, 198, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 86% 15%, rgba(155, 203, 240, 0.30) 0%, transparent 44%),
+    radial-gradient(circle at 75% 82%, rgba(245, 215, 110, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 18% 84%, rgba(167, 183, 123, 0.20) 0%, transparent 40%),
+    #FAF9F7;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes publix-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes publix-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.publix-marquee-track-left {
+  animation: publix-marquee-left 28s linear infinite;
+  will-change: transform;
+}
+
+.publix-marquee-track-right {
+  animation: publix-marquee-right 30s linear infinite;
+  will-change: transform;
+}
+
+.publix-marquee-group:hover .publix-marquee-track-left,
+.publix-marquee-group:hover .publix-marquee-track-right {
+  animation-play-state: paused;
+}
+
+.publix-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .publix-marquee-track-left,
+  .publix-marquee-track-right {
+    animation: none !important;
+    transform: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
