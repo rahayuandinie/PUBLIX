@@ -4,6 +4,7 @@ import {
   Calendar,
   FolderOpen,
   Lightbulb,
+  Mail,
   Play,
   Sparkles,
   Wand2,
@@ -766,6 +767,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <span>Start Creating</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </motion.button>
+              </div>
+
+              {/* Informasi & Kontak Tim Resmi PUBLIX */}
+              <div className="mt-9 w-full max-w-md rounded-2xl border border-zinc-200/90 bg-white/95 p-4 text-left publix-shadow sm:p-5">
+                <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#9BCBF0]/45 text-zinc-950 ring-1 ring-[#9BCBF0]/70">
+                    <Mail className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] font-extrabold tracking-wide text-zinc-600 uppercase">
+                      Email Resmi PUBLIX
+                    </p>
+                    <a
+                      href="mailto:publix.projectx@gmail.com"
+                      className="mt-0.5 inline-block break-all font-display text-sm font-extrabold text-zinc-950 underline decoration-[#F2B8C6] decoration-2 underline-offset-4 transition-colors hover:text-zinc-700 sm:text-base"
+                    >
+                      publix.projectx@gmail.com
+                    </a>
+                    <p className="mt-0.5 text-[11px] text-zinc-500">
+                      Hubungi tim kami untuk kolaborasi, pertanyaan, atau dukungan workspace.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

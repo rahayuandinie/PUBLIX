@@ -1,4 +1,5 @@
 import React from 'react';
+import { Mail } from 'lucide-react';
 import { PLATFORM_ORDER } from '../config/platforms';
 import { AppSection } from '../types/publix';
 import { PlatformIcon } from './PlatformIcon';
@@ -57,12 +58,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </button>
         </div>
 
-        <div className="flex flex-col items-start gap-2 md:items-end">
+        <div className="flex flex-col items-start gap-2.5 md:items-end">
           <div className="flex items-center gap-2">
             {PLATFORM_ORDER.map((pid) => (
               <PlatformIcon key={pid} platform={pid} size={16} />
             ))}
           </div>
+          <a
+            href="mailto:publix.projectx@gmail.com"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/80 bg-[#FAF9F7] px-2.5 py-1 text-xs font-bold text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-[#9BCBF0]/20 hover:text-zinc-950"
+          >
+            <Mail className="h-3.5 w-3.5 text-zinc-700" aria-hidden="true" />
+            <span>Email Resmi PUBLIX: publix.projectx@gmail.com</span>
+          </a>
           <p className="text-[11px] text-zinc-400">
             &copy; {new Date().getFullYear()} PUBLIX Creative Workspace
           </p>
